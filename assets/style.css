@@ -101,8 +101,26 @@ p {
   font-size: 20px;
 }
 
-.brand img {
-  border-radius: 7px;
+/* The script's p and y hang low, so the wordmark sits 4px lower to line up with the label. */
+.brand .wordmark {
+  width: 104px;
+  height: auto;
+  transform: translateY(4px);
+}
+
+/* The kit allows ink on light backgrounds and white on dark: the theme shows one. */
+.brand .wordmark.dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand .wordmark.light {
+    display: none;
+  }
+
+  .brand .wordmark.dark {
+    display: block;
+  }
 }
 
 .brand span {
