@@ -163,7 +163,7 @@ function renderComponent(component) {
       <ol class="bars" aria-label="Daily uptime, last ${config.historyDays} days">${bars}</ol>
       <div class="component-foot muted">
         <span><span class="long">${config.historyDays} days ago</span><span class="short">30 days ago</span></span>
-        <span class="uptime">${percent(component.uptime90)} uptime over ${config.historyDays} days</span>
+        <span class="uptime">${component.uptime90 === null ? 'No data yet' : `${percent(component.uptime90)} uptime over ${config.historyDays} days`}</span>
         <span>Today</span>
       </div>
       ${component.sparkline}
