@@ -1,0 +1,55 @@
+{
+  "title": "Loopy status",
+  "site": "https://status.tryloopy.app",
+  "homepage": "https://tryloopy.app",
+  "historyDays": 90,
+  "downAfterFailures": 2,
+  "components": [
+    {
+      "id": "api",
+      "name": "Loopy app and API",
+      "description": "Sign-in, the dashboard, GitHub webhooks and the Mac app's connection.",
+      "check": "http",
+      "url": "https://tryloopy.app/healthz",
+      "expectBody": "\"ok\":true"
+    },
+    {
+      "id": "reviews",
+      "name": "Code reviews",
+      "description": "Share of reviews that failed in the last hour.",
+      "check": "reviews",
+      "url": "https://tryloopy.app/api/status"
+    },
+    {
+      "id": "macs",
+      "name": "Mac app connections",
+      "description": "Whether Loopy for Mac apps are connected to run reviews.",
+      "check": "macs",
+      "url": "https://tryloopy.app/api/status"
+    },
+    {
+      "id": "website",
+      "name": "Website",
+      "description": "tryloopy.app",
+      "check": "http",
+      "url": "https://tryloopy.app/",
+      "expectBody": "Loopy"
+    },
+    {
+      "id": "docs",
+      "name": "Documentation",
+      "description": "docs.tryloopy.app",
+      "check": "http",
+      "url": "https://docs.tryloopy.app/",
+      "expectBody": "Loopy"
+    },
+    {
+      "id": "downloads",
+      "name": "Mac app downloads",
+      "description": "downloads.tryloopy.app",
+      "check": "http",
+      "method": "HEAD",
+      "url": "https://downloads.tryloopy.app/desktop/latest/Loopy-macOS-arm64.dmg"
+    }
+  ]
+}

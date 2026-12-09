@@ -1,0 +1,91 @@
+name: status
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  # A team member's incident issue or comment rebuilds the page without waiting for the next check.
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: status
+  cancel-in-progress: false
+
+jobs:
+  status:
+    # Anyone can open an issue on a public repository; only the team's rebuild the page.
+    if: >-
+      (github.event_name != 'issues' && github.event_name != 'issue_comment') ||
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association || github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # History lives on the `data` branch, one commit per UTC day, so `main` stays readable.
+      - name: Check out history
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth=2 origin data:data
+            git worktree add data data
+          else
+            git worktree add --orphan -b data data
+          fi
+
+      - name: Check components
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check.mjs data
+
+      - name: Save history
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        working-directory: data
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          message="data: $(date -u +%F)"
+          if [ "$(git log -1 --format=%s 2>/dev/null)" = "$message" ]; then
+            git commit --quiet --amend -m "$message"
+          else
+            git commit --quiet -m "$message"
+          fi
+          git push --quiet --force origin data
+
+      # GitHub turns off scheduled workflows in a repository with no activity for 60 days.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/status.yml/enable" || true
+
+      - name: Build page
+        run: node scripts/build.mjs data site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
