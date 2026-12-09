@@ -156,7 +156,7 @@ async function openIssue(api, component, incident) {
 async function closeIssue(api, incident) {
   const minutes = Math.max(1, Math.round((Date.parse(incident.resolvedAt) - Date.parse(incident.startedAt)) / 60_000));
   await api('POST', `/issues/${incident.issue}/comments`, {
-    body: `Resolved: checks passing again since ${incident.resolvedAt} (UTC), after about ${minutes} minutes.`,
+    body: `Resolved: checks passing again since ${incident.resolvedAt} (UTC), after about ${minutes} minute${minutes === 1 ? '' : 's'}.`,
   });
   await api('PATCH', `/issues/${incident.issue}`, { state: 'closed', state_reason: 'completed' });
 }
