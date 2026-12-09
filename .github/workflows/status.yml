@@ -1,8 +1,9 @@
 name: status
 
 on:
+  # Off the hour's five-minute marks, when GitHub's scheduler is busiest and drops the most runs.
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '3-58/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
