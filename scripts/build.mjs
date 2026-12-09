@@ -1,6 +1,6 @@
 // Builds the static status page from the data directory and the repository's incident issues.
 // Usage: node scripts/build.mjs <data directory> <output directory>
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { DAY_MS, ROOT, STATUS_RANK, config, dayOf, github, lastDays, readJson, sumDays, uptime, writeJson } from './lib.mjs';
@@ -12,6 +12,13 @@ const outDir = process.argv[3] ?? 'site';
 const TRUSTED = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const BOT = 'github-actions[bot]';
 const trusted = (item) => TRUSTED.has(item.author_association) || item.user?.login === BOT;
+
+// The UI kit's wordmark drawn inline, filled with the text colour, as tryloopy.app's header draws it;
+// an <img> of it can be rasterized at low resolution by some browsers.
+const WORDMARK = readFileSync(join(ROOT, 'assets', 'loopy-wordmark-ink.svg'), 'utf8')
+  .replace('<svg ', '<svg class="wordmark" role="img" aria-label="Loopy" ')
+  .replace(/ width="802" height="312"/, '')
+  .replaceAll('#1A1A17', 'currentColor');
 
 const STATUS_TEXT = {
   up: 'Operational',
@@ -207,7 +214,7 @@ function render({ components, incidents, status, checkedAt }) {
 <body>
 <main>
   <header class="top">
-    <a class="brand" href="${escape(config.homepage)}" aria-label="Loopy home"><img class="wordmark light" src="loopy-wordmark-ink.svg" alt="Loopy" width="104" height="40"><img class="wordmark dark" src="loopy-wordmark-white.svg" alt="Loopy" width="104" height="40"><span>status</span></a>
+    <a class="brand" href="${escape(config.homepage)}" aria-label="Loopy home">${WORDMARK}<span>status</span></a>
     <a class="muted" href="${escape(config.homepage)}">tryloopy.app →</a>
   </header>
 
@@ -304,9 +311,6 @@ async function main() {
   writeFileSync(join(outDir, 'index.html'), render({ components, incidents, status, checkedAt }));
   copyFileSync(join(ROOT, 'assets', 'style.css'), join(outDir, 'style.css'));
   copyFileSync(join(ROOT, 'assets', 'favicon.svg'), join(outDir, 'favicon.svg'));
-  for (const tone of ['ink', 'white']) {
-    copyFileSync(join(ROOT, 'assets', `loopy-wordmark-${tone}.svg`), join(outDir, `loopy-wordmark-${tone}.svg`));
-  }
   copyFileSync(join(ROOT, 'assets', 'satoshi-variable.woff2'), join(outDir, 'satoshi-variable.woff2'));
   writeJson(join(outDir, 'status.json'), {
     status: status.level,
