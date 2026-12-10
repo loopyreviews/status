@@ -2,8 +2,9 @@
 
 The public status page for Loopy, served at **https://status.tryloopy.app**.
 
-It runs entirely on GitHub: a GitHub Actions schedule checks every component every five minutes, keeps
-the history on this repository's `data` branch, and publishes a static page with GitHub Pages. None of
+It runs on GitHub: a GitHub Actions workflow checks every component every five minutes, keeps the
+history on this repository's `data` branch, and publishes a static page with GitHub Pages. A small
+Cloudflare Worker starts the workflow on time (`cron/`), since GitHub's own schedule is unreliable. None of
 it runs on Breezy's Kubernetes cluster, where Loopy itself runs, so the page stays up when Loopy is down.
 
 ## What it checks
@@ -53,6 +54,7 @@ names, repository names or error text.
 | `scripts/build.mjs` | Builds `site/index.html` and `site/status.json` |
 | `assets/` | Stylesheet, Loopy's icon and the Satoshi font |
 | `.github/workflows/status.yml` | Every five minutes: check, save history, build, deploy |
+| `cron/` | The Cloudflare Worker that starts the workflow every five minutes |
 
 Both scripts are plain Node 22 with no dependencies. To try them locally:
 
@@ -71,11 +73,18 @@ Set `GITHUB_REPOSITORY=loopyreviews/status` to include the repository's incident
 3. Optionally verify `tryloopy.app` for the organization (Settings → Pages → Verified domains), so no
    other account can claim the subdomain.
 4. Run the workflow once by hand (Actions → status → Run workflow).
+5. The cron Worker, `loopy-status-cron` in the same Cloudflare account: the code in `cron/worker.js`, a
+   cron trigger `*/5 * * * *`, no `workers.dev` route, and one secret, `GITHUB_TOKEN`. The token is a
+   fine-grained personal access token with access to `loopyreviews/status` only and the single
+   permission **Actions: read and write**; it can start and read this workflow and nothing else. When it
+   expires, the Worker's logs show GitHub answering 401: make a new one and replace the secret.
 
 ## Limits
 
 - GitHub runs scheduled workflows on a best-effort basis: a five-minute schedule usually fires every
-  5 to 15 minutes, and can skip runs when GitHub is busy. Uptime is measured by elapsed time, so uneven
+  5 to 15 minutes, can skip runs when GitHub is busy, and on this repository did not fire at all in its
+  first day. The Cloudflare Worker is what keeps the checks on time; the workflow's own schedule stays
+  as a backup, and the `status` concurrency group keeps the two from running at once. Uptime is measured by elapsed time, so uneven
   runs do not skew it, and a gap over 15 minutes is not counted at all. The page shows a notice when its
   last check is more than 20 minutes old.
 - GitHub turns off a schedule in a repository with no activity for 60 days. Each scheduled run turns its

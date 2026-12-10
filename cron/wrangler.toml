@@ -1,0 +1,9 @@
+# Deployed by hand from the Cloudflare dashboard (account "Subham"); kept here so it can be redeployed with
+# `npx wrangler deploy` from this folder. Set the token with `npx wrangler secret put GITHUB_TOKEN`.
+name = "loopy-status-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
