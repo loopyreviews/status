@@ -1,0 +1,59 @@
+{
+ "checkedAt": "2026-12-19T23:55:46.921Z",
+ "components": {
+  "api": {
+   "status": "up",
+   "detail": "Operational",
+   "ms": 243,
+   "failures": 0,
+   "firstFailureAt": null,
+   "since": "2026-12-19T00:05:47.465Z",
+   "incident": null
+  },
+  "reviews": {
+   "status": "unknown",
+   "detail": "No data",
+   "ms": null,
+   "failures": 0,
+   "firstFailureAt": null,
+   "since": "2026-12-19T00:05:47.465Z",
+   "incident": null
+  },
+  "macs": {
+   "status": "unknown",
+   "detail": "No data",
+   "ms": null,
+   "failures": 0,
+   "firstFailureAt": null,
+   "since": "2026-12-19T00:05:47.465Z",
+   "incident": null
+  },
+  "website": {
+   "status": "up",
+   "detail": "Operational",
+   "ms": 447,
+   "failures": 0,
+   "firstFailureAt": null,
+   "since": "2026-12-19T00:05:47.465Z",
+   "incident": null
+  },
+  "docs": {
+   "status": "up",
+   "detail": "Operational",
+   "ms": 448,
+   "failures": 0,
+   "firstFailureAt": null,
+   "since": "2026-12-19T00:05:47.465Z",
+   "incident": null
+  },
+  "downloads": {
+   "status": "up",
+   "detail": "Operational",
+   "ms": 440,
+   "failures": 0,
+   "firstFailureAt": null,
+   "since": "2026-12-19T00:05:47.465Z",
+   "incident": null
+  }
+ }
+}
