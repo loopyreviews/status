@@ -41,6 +41,12 @@
    "degraded": 0,
    "down": 0,
    "unknown": 0
+  },
+  "2026-12-26": {
+   "up": 77160,
+   "degraded": 0,
+   "down": 0,
+   "unknown": 0
   }
  },
  "reviews": {
@@ -85,6 +91,12 @@
    "degraded": 0,
    "down": 0,
    "unknown": 86654
+  },
+  "2026-12-26": {
+   "up": 0,
+   "degraded": 0,
+   "down": 0,
+   "unknown": 77160
   }
  },
  "macs": {
@@ -129,6 +141,12 @@
    "degraded": 0,
    "down": 0,
    "unknown": 86654
+  },
+  "2026-12-26": {
+   "up": 0,
+   "degraded": 0,
+   "down": 0,
+   "unknown": 77160
   }
  },
  "website": {
@@ -170,6 +188,12 @@
   },
   "2026-12-25": {
    "up": 86654,
+   "degraded": 0,
+   "down": 0,
+   "unknown": 0
+  },
+  "2026-12-26": {
+   "up": 77160,
    "degraded": 0,
    "down": 0,
    "unknown": 0
@@ -217,6 +241,12 @@
    "degraded": 296,
    "down": 0,
    "unknown": 0
+  },
+  "2026-12-26": {
+   "up": 77160,
+   "degraded": 0,
+   "down": 0,
+   "unknown": 0
   }
  },
  "downloads": {
@@ -258,6 +288,12 @@
   },
   "2026-12-25": {
    "up": 86654,
+   "degraded": 0,
+   "down": 0,
+   "unknown": 0
+  },
+  "2026-12-26": {
+   "up": 77160,
    "degraded": 0,
    "down": 0,
    "unknown": 0
