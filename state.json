@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-29T23:55:47.683Z",
+ "checkedAt": "2026-12-30T23:55:49.811Z",
  "components": {
   "api": {
    "status": "up",
    "detail": "Operational",
-   "ms": 377,
+   "ms": 337,
    "failures": 0,
    "firstFailureAt": null,
    "since": "2026-12-24T07:05:48.208Z",
@@ -31,7 +31,7 @@
   "website": {
    "status": "up",
    "detail": "Operational",
-   "ms": 347,
+   "ms": 224,
    "failures": 0,
    "firstFailureAt": null,
    "since": "2026-12-29T06:40:46.582Z",
@@ -40,16 +40,16 @@
   "docs": {
    "status": "up",
    "detail": "Operational",
-   "ms": 629,
+   "ms": 293,
    "failures": 0,
    "firstFailureAt": null,
-   "since": "2026-12-29T06:40:46.582Z",
+   "since": "2026-12-30T19:25:49.981Z",
    "incident": null
   },
   "downloads": {
    "status": "up",
    "detail": "Operational",
-   "ms": 379,
+   "ms": 288,
    "failures": 0,
    "firstFailureAt": null,
    "since": "2026-12-19T00:05:47.465Z",
